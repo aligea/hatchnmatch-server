@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "product_id": "100_coins",
+        "product_name": "Penguin Chest Coin",
+        "diamond_fee": 20,
+        "coin_amount": 100,
+        "img": "asset/img/coin/1.png"
+    },
+    {
+        "id": 2,
+        "product_id": "200_coins",
+        "product_name": "Finch Buck Coin",
+        "diamond_fee": 40,
+        "coin_amount": 200,
+        "img": "asset/img/coin/2.png"
+    },
+    {
+        "id": 3,
+        "product_id": "500_coins",
+        "product_name": "Dino Bank Coin",
+        "diamond_fee": 80,
+        "coin_amount": 500,
+        "img": "asset/img/coin/3.png"
+    },
+    {
+        "id": 4,
+        "product_id": "1000_coins",
+        "product_name": "Pigeon Vault Coin",
+        "diamond_fee": 150,
+        "coin_amount": 1000,
+        "img": "asset/img/coin/4.png"
+    },
+    {
+        "id": 5,
+        "product_id": "2000_coins",
+        "product_name": "Blue Dragon Coin",
+        "diamond_fee": 280,
+        "coin_amount": 2000,
+        "img": "asset/img/coin/5.png"
+    },
+    {
+        "id": 6,
+        "product_id": "3000_coins",
+        "product_name": "Rare Dragon Coin",
+        "diamond_fee": 420,
+        "coin_amount": 3000,
+        "img": "asset/img/coin/6.png"
+    }
+]

@@ -1,0 +1,26 @@
+{
+	"wood": {
+		"farmingStatus": 1,
+		"isWorking": 0,
+		"startWorkingOn": 0,
+		"finishWorkingOn": 0,
+		"isFinishWithDiamond": 0,
+		"workingPlayerCharId": 0
+	},
+	"stone": {
+		"farmingStatus": 1,
+		"isWorking": 0,
+		"startWorkingOn": 0,
+		"finishWorkingOn": 0,
+		"isFinishWithDiamond": 0,
+		"workingPlayerCharId": 0
+	},
+	"gold": {
+		"farmingStatus": 1,
+		"isWorking": 0,
+		"startWorkingOn": 0,
+		"finishWorkingOn": 0,
+		"isFinishWithDiamond": 0,
+		"workingPlayerCharId": 0
+	}
+}

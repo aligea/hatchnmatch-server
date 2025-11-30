@@ -1,0 +1,68 @@
+[
+    {
+        "id": 1,
+        "name": "Mini Incubator",
+        "level": "asset/img/incubators/Star1.png",
+        "level_name": "LV 1",
+        "image_Source": "asset/img/incubators/Lv1.png",
+        "imageSource": "asset/img/incubators/Lv.1.png",
+        "imageUrl": ["asset/img/incubators/Lv1Telur.png"],
+        "priceInDiamond": 2,
+        "durationInMinute": 240,
+        "durationText": "4 Hours",
+        "durationDetails": "04:00:00",
+        "characterPosibility": "Common (Silver)"
+    }, {
+        "id": 2,
+        "name": "Stone Incubator",
+        "level": "asset/img/incubators/Star2.png",
+        "level_name": "LV 2",
+        "image_Source": "asset/img/incubators/Lv2.png",
+        "imageSource": "asset/img/incubators/Lv.2.png",
+        "imageUrl": ["asset/img/incubators/Lv2Telur.png"],
+        "priceInDiamond": 10,
+        "durationInMinute": 180,
+        "durationText": "3 Hours",
+        "durationDetails": "03:00:00",
+        "characterPosibility": "Common"
+    }, {
+        "id": 3,
+        "name": "Lava Incubator",
+        "level": "asset/img/incubators/Star3.png",
+        "level_name": "LV 3",
+        "image_Source": "asset/img/incubators/Lv3.png",
+        "imageSource": "asset/img/incubators/Lv.3.png",
+        "imageUrl": ["asset/img/incubators/Lv3Telur.png"],
+        "priceInDiamond": 20,
+        "durationInMinute": 120,
+        "durationText": "2 Hours",
+        "durationDetails": "02:00:00",
+        "characterPosibility": "Common - Rare"
+    }, {
+        "id": 4,
+        "name": "Holy Incubator",
+        "level": "asset/img/incubators/Star4.png",
+        "level_name": "LV 4",
+        "image_Source": "asset/img/incubators/Lv4.png",
+        "imageSource": "asset/img/incubators/Lv.4.png",
+        "imageUrl": ["asset/img/incubators/Lv4Telur.png"],
+        "priceInDiamond": 30,
+        "durationInMinute": 60,
+        "durationText": "1 Hours",
+        "durationDetails": "01:00:00",
+        "characterPosibility": "Rare - Epic"
+    }, {
+        "id": 5,
+        "name": "Mighty Incubator",
+        "level": "asset/img/incubators/Star5.png",
+        "level_name": "LV 5",
+        "image_Source": "asset/img/incubators/Lv5.png",
+        "imageSource": "asset/img/incubators/Lv.5.png",
+        "imageUrl": ["asset/img/incubators/Lv5Telur.png"],
+        "priceInDiamond": 50,
+        "durationInMinute": 15,
+        "durationText": "15 Minutes",
+        "durationDetails": "00:15:00",
+        "characterPosibility": "Epic - Legend"
+    }
+]

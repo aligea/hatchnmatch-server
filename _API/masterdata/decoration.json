@@ -1,0 +1,180 @@
+[
+  {
+    "id": 1,
+    "name": "Hut of Solon",
+    "imageUrl": [ "asset/img/island/decorations/HutofSolon.png", "asset/img/island/decorations/environtments/HutofSolon.png" ],
+    "description": "Solon, a monster tribe from Iceland built this hut during autumn to warm and protect them from the cold weather. The attached horns will absorb the sun, radiating warmth for the ones residing inside.",
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 2,
+    "name": "Delusion Pond",
+    "imageUrl": [ "asset/img/island/decorations/DelusionPond.png", "asset/img/island/decorations/environtments/DelusionPond.png" ],
+    "description": "A magical pond that will grant your wish when you bring two monster souls. Many monsters said that there is a magical creature, lives in here that looks similar with Aquila, mother of all sea creature.",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 3,
+    "name": "Monument of Nictis",
+    "imageUrl": [ "asset/img/island/decorations/MonumentofNictis.png", "asset/img/island/decorations/environtments/MonumentofNictis.png" ],
+    "description": "Built about 3000 years ago, this triumphant statue was built to celebrate the heroic legendary monster. He was said to have saved hundreds of monster from natural disaster.",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 4,
+    "name": "The Dreaded Cave",
+    "imageUrl": ["asset/img/island/decorations/TheDreadedCave.png", "asset/img/island/decorations/environtments/TheDreadedCave.png" ],
+    "description": "After the disastrous event took place 3000 years ago, this mysterious cave appeared out of nowhere. Many believed that inside the cave, lives the most evil monster that was caged by Nictis.  ",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 5,
+    "name": "Divinity Torii",
+    "imageUrl": [ "asset/img/island/decorations/DivinityTorii.png", "asset/img/island/decorations/environtments/DivinityTorii.png" ],
+    "description": "A gate  in Atea that connects the heaven and monster world. ",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 6,
+    "name": "Sacrifice Temple",
+    "imageUrl": [ "asset/img/island/decorations/SacrificeTemple.png", "asset/img/island/decorations/environtments/SacrificeTemple.png" ],
+    "description": "A temple built at the centre of Routh for sacrificial purposes. The offerings are presented to the God of Sun in exchange for rainfall.",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 7,
+    "name": "PIllar of Zaceos",
+    "imageUrl": ["asset/img/island/decorations/PIllarofZaceos.png", "asset/img/island/decorations/environtments/PIllarofZaceos.png"],
+    "description": "Pillar of Zaceos stands strong at the gate of sacrificial temple. If Ah zaceos, god of sun accepts the offering, the statue will breathe fire.",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 8,
+    "name": "Krytonus",
+    "imageUrl": [ "asset/img/island/decorations/Krytonus.png", "asset/img/island/decorations/environtments/Krytonus.png" ],
+    "description": "Krytonus, the homeland of Krytenites is about 4 million light years from earth. It was a peaceful planet in Astrodominus galaxy before being destroyed by Pedrotonyxt, the space invader.",
+    "price": 5,
+    "currency": "diamond",
+    "area": "air"
+  },
+  {
+    "id": 9,
+    "name": "Enghild Hold",
+    "imageUrl": [ "asset/img/island/decorations/EnghildHold.png", "asset/img/island/decorations/environtments/EnghildHold_2.png", "asset/img/island/decorations/environtments/EnghildHold.png" ],
+    "description": "This abandoned fort lies near the volcano at Oidur. Legend said that a big black dragon is still asleeps at the darkest and deepest part of the fort, protecting the treasure from the intruders.",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 10,
+    "name": "Erith Inn",
+    "imageUrl": ["asset/img/island/decorations/ErithInn.png", "asset/img/island/decorations/environtments/ErithInn.png"],
+    "description": "This comfortable inn was built ages ago and is the legacy of Erith's ancestor, Kon-An Rith.",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 11,
+    "name": "Fountain of Life",
+    "imageUrl": ["asset/img/island/decorations/FountainofLife.png", "asset/img/island/decorations/environtments/FountainofLife.png"],
+    "description": "This fountain was carved by Solon and was believed to be built for Nictis. It's filled with the purest water from the spring in Kraps Ait that can heal any illness.",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 12,
+    "name": "Iglo of Solon",
+    "imageUrl": [ "asset/img/island/decorations/IgloofSolon.png", "asset/img/island/decorations/environtments/IgloofSolon.png" ],
+    "description": "Solon builds an iglo to keep them safely from winter storm. A bonfire inside is lit till the end of the cold season",
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 13,
+    "name": "Moai",
+    "imageUrl": ["asset/img/island/decorations/Moai.png", "asset/img/island/decorations/environtments/Moai.png" ],
+    "description": "Moai or mo'ai are monolithic human figures carved by the Rapa Nui tribe from a remote island in the Eastern polynesia. The Moai are the chief of the deified ancestors (Aringa Ora Ata Tepuna). It is said that Rapa Nui tribe is the ancestor and creators of the monsters found at Kraps Ait, the land of monsters",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 14,
+    "name": "WolnoscSnowman",
+    "imageUrl": ["asset/img/island/decorations/WolnoscSnowman.png", "asset/img/island/decorations/environtments/WolnoscSnowman.png" ],
+    "description": "Wolnosc or freedom, is one of the most iconic mascot built every winter during Monomi-Oai, an event held every winter in remembrance of the moment Kraps Ait was freed from Drakkar",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 15,
+    "name": "Solon Air Tower",
+    "imageUrl": [ "asset/img/island/decorations/SolonAirTower.png", "asset/img/island/decorations/environtments/SolonAirTower.png" ],
+    "description": "The Solon tribes were well known great artisan who affected many cultures in Kraps Ait. They were the first to craft an air tower to defend Kraps Ait from enemies' air attack",
+    "price": 5,
+    "currency": "diamond",
+    "area": "air"
+  },
+  {
+    "id": 16,
+    "name": "Touth Seth Huis",
+    "imageUrl": [ "asset/img/island/decorations/TouthSethHuis.png", "asset/img/island/decorations/environtments/TouthSethHuis.png" ],
+    "description": "Touth seth huis is the original Routh house. The body was created from water and soil while the roof is crafted with the colorful leaf of Gelukkig tree",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 17,
+    "name": "Goud Fort",
+    "imageUrl": [ "asset/img/island/decorations/GoudFort.png", "asset/img/island/decorations/environtments/GoudFort.png" ],
+    "description": "Imbued with powerful magic from the greatest mage, it stands strong at every entrances to guard Routh from any attacks or ambushes",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 18,
+    "name": "Tomb of Neith Ta-Namun",
+    "imageUrl": [ "asset/img/island/decorations/TombofNeithTa-Namun.png", "asset/img/island/decorations/environtments/TombofNeithTa-Namun.png" ],
+    "description": "Neith Ta-Namun was the creator and greatest king of Routh. During his rule, all lands in Kraps Ait work together as one to create peace and unity.",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 19,
+    "name": "Pillar of Kadist",
+    "imageUrl": [ "asset/img/island/decorations/PillarofKadist.png", "asset/img/island/decorations/environtments/PillarofKadist.png" ],
+    "description": "It was built by the people of Routh to ask forgiveness from Nu-As Kadist, the God of Gold. Long time ago, Routh was a prosperous land until their king's greed for gold ruin their home. As a punishment for his greed, Nu-As Kadist turned him into gold and the former was never to be seen again till this day.",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  },
+  {
+    "id": 20,
+    "name": "Bab El-Tanum",
+    "imageUrl": ["asset/img/island/decorations/BabEl-Tanum.png", "asset/img/island/decorations/environtments/BabEl-Tanum.png"],
+    "description": "This tent was built in the dinasty of Neith Ta-Namun. In here Ta-Namun always met All Gods of Kraps Ait to ask guidance every time he needed to take hard decision.",
+    "price": 5,
+    "currency": "diamond",
+    "area": "land"
+  }
+]

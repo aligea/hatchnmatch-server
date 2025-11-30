@@ -1,0 +1,305 @@
+<?php
+
+class Shop_Controller {
+	static function buy() {
+		$app = \Slim\Slim::getInstance();
+		$request = $app->request();
+
+		//MyDebugging::serverRequest();
+		$buyLog = new ShopValidation();
+
+		$playerId = XMI::identifyRequest();
+		$player = XMI::load('player', $playerId);
+
+		$receipt = $request->params('receipt');
+		$platform = strtolower($request->params('platform'));
+		$product = $request->params('product');
+		$items = explode('_', $product);
+		$amountOfDiamonds = intval($items[0]);
+		$isValidationOk = false;
+
+		if ($platform == 'ios') {
+			try {
+				$validator = new itunesReceiptValidator(itunesReceiptValidator::PRODUCTION_URL, $receipt);
+				$result = $validator->validateReceipt();
+				//$oid = $result->transaction_id;
+				
+				$buyLog = new ShopValidation();
+				$buyLog->inputPurchasedDiamond($playerId, $product, $platform, $result->transaction_id, $receipt);
+				$isValidationOk = true;
+			} catch (Exception $exc) {
+				$app->halt('500', $e->getMessage());
+				$app->stop();
+			}
+
+			//$orderId = md5($receipt);
+			//$buyLog->inputPurchasedDiamond($playerId, $product, $platform, $orderId, $receipt);
+			//$isValidationOk = true;
+		}
+
+		if ($platform == 'android') {
+			// google authencation
+			$client_email = '487763627758-compute@developer.gserviceaccount.com';
+			$p12_key_path = basepath . '/HatchMarket-1cb8871105cc.p12';
+
+			// receipt data
+			$package_name = 'com.sepuluhmultindo.hatchmarket';
+			$product_id = $request->params('product');
+			$dataJson = json_decode($receipt, true);
+			$purchase_token = $dataJson['purchaseToken'];
+			$oid = substr($dataJson['purchaseToken'], 0, 24);
+			$options = array();
+			$validator = new ReceiptValidator\GooglePlay\ServiceAccountValidator( array(
+				'client_email' => $client_email,
+				'p12_key_path' => $p12_key_path
+			));
+			$response = $validator->setPackageName($package_name)->setProductId($product_id)->setPurchaseToken($purchase_token)->validate();
+			$isValidationOk = $response;
+
+			if ($isValidationOk) {
+				$buyLog->inputPurchasedDiamond($playerId, $product_id, $platform, $oid);
+			}
+		}
+
+		XMI::begin();
+		try {
+			if ($isValidationOk) {
+				$player->diamonds += $amountOfDiamonds;
+				XMI::store($player);
+			}
+			XMI::commit();
+		} catch (Exception $e) {
+			XMI::rollback();
+			$app->halt('500', $e->getMessage());
+			$app->stop();
+		}
+		XMI::close();
+
+		$message = "";
+		$isPromoSession = false;
+		if ($isPromoSession) {
+			$promo = new Shop_Promo();
+			if ($product == '370_diamond') {
+				$message = $promo->promo2();
+			} else if ($product == '10_diamond') {
+				$message = $promo->promo1();
+			}
+		}
+
+		$output = array(
+			'PlayerInfo' => Player_Model::getPlayerInfo(),
+			'status' => 'OK',
+			'message' => $message
+		);
+		echo json_encode($output);
+	}
+
+}
+
+/**
+ * Promo
+ */
+class Shop_Promo {
+	var $playerId = 0;
+
+	function __construct($playerId = null) {
+		if ($playerId == null) {
+			$this->playerId = XMI::identifyRequest();
+		}
+	}
+
+	/**
+	 * 10_diamond
+	 * # 1 mini incubator
+	 * # 1 decor Hut Of Solon, id =
+	 */
+	function promo1() {
+		$incubatorId = 1;
+		$decorId = 1;
+
+		//-- save decor in inventory
+		$invSlotServ = new InventorySlot($this->playerId);
+		$invSlotServ->addItemDecor($incubatorId);
+
+		//-- increase mini incubator that player have
+		$service = new Incubator_Service();
+		$miniIncubatorOfPlayer = $service->getIncubator(1);
+		$miniIncubatorOfPlayer->playerHave = intval($miniIncubatorOfPlayer->playerHave) + 1;
+		$status = $service->save($miniIncubatorOfPlayer);
+
+		return "You get 1 mini incubator and 1 decoration in your inventory slot.";
+	}
+
+	/**
+	 * 4 Decor
+	 * 2 item ("id": 4, "name": "Vortex Portal" ; "id": 1, "name": "Mystical Potion")
+	 * 1 mighty
+	 */
+	function promo2() {
+
+		//-- bonus mighty
+		$service = new Incubator_Service();
+		$incubatorOfPlayer = $service->getIncubator(4);
+		$incubatorOfPlayer->playerHave = intval($incubatorOfPlayer->playerHave) + 1;
+		$status = $service->save($incubatorOfPlayer);
+
+		//-- bonus item
+		$invSlotService = new InventorySlot($playerId);
+		$invSlotService->addItemEquipment(1);
+		$invSlotService->addItemEquipment(4);
+
+		// bonus decor
+		$invSlotService->addItemDecor(1);
+		$invSlotService->addItemDecor(6);
+		$invSlotService->addItemDecor(2);
+		$invSlotService->addItemDecor(20);
+
+		return "You get 1 Mighty Incubator, 2 equipment items and 4 decorations in your inventory slot.";
+	}
+
+}
+
+/*
+ Status	Description
+ 0	The receipt provided is valid.
+ 21000	The App Store could not read the JSON object you provided.
+ 21002	The data in the receipt-data property was malformed.
+ 21003	The receipt could not be authenticated.
+ 21004	The shared secret you provided does not match the shared secret on file for your account.Only returned for iOS 6 style transaction receipts for auto-renewable subscriptions.
+ 21005	The receipt server is not currently available.
+ 21006	This receipt is valid but the subscription has expired. When this status code is returned to your server, the receipt data is also decoded and returned as part of the response.Only returned for iOS 6 style transaction receipts for auto-renewable subscriptions.
+ 21007	This receipt is a sandbox receipt, but it was sent to the production server.
+ 21008	This receipt is a production receipt, but it was sent to the sandbox server.
+ */
+
+/*
+ object(stdClass)#105 (15) {
+ ["original_purchase_date_pst"]=>
+ string(39) "2016-12-25 06:32:09 America/Los_Angeles"
+ ["purchase_date_ms"]=>
+ string(13) "1482676329416"
+ ["unique_identifier"]=>
+ string(40) "d3c7b52a72f90df0df09a0900e5a9fe7d6bbd4ad"
+ ["original_transaction_id"]=>
+ string(16) "1000000261344768"
+ ["bvrs"]=>
+ string(7) "0.0.8.4"
+ ["transaction_id"]=>
+ string(16) "1000000261344768"
+ ["quantity"]=>
+ string(1) "1"
+ ["unique_vendor_identifier"]=>
+ string(36) "02B83868-6F26-486A-AE70-BFEF85BD6908"
+ ["item_id"]=>
+ string(10) "1180062768"
+ ["product_id"]=>
+ string(39) "com.10multindo.hatchmarket.370_diamonds"
+ ["purchase_date"]=>
+ string(27) "2016-12-25 14:32:09 Etc/GMT"
+ ["original_purchase_date"]=>
+ string(27) "2016-12-25 14:32:09 Etc/GMT"
+ ["purchase_date_pst"]=>
+ string(39) "2016-12-25 06:32:09 America/Los_Angeles"
+ ["bid"]=>
+ string(26) "com.10multindo.hatchmarket"
+ ["original_purchase_date_ms"]=>
+ string(13) "1482676329416"
+ }
+ */
+
+class itunesReceiptValidator {
+
+	const SANDBOX_URL = 'https://sandbox.itunes.apple.com/verifyReceipt';
+	const PRODUCTION_URL = 'https://buy.itunes.apple.com/verifyReceipt';
+
+	function __construct($endpoint, $receipt = NULL) {
+		$this->setEndPoint($endpoint);
+		if ($receipt) {
+			$this->setReceipt($receipt);
+		}
+	}
+
+	function getReceipt() {
+		return $this->receipt;
+	}
+
+	function setReceipt($receipt) {
+		if (strpos($receipt, '{') !== false) {
+			$this->receipt = base64_encode($receipt);
+		} else {
+			$this->receipt = $receipt;
+		}
+	}
+
+	function getEndpoint() {
+		return $this->endpoint;
+	}
+
+	function setEndPoint($endpoint) {
+		$this->endpoint = $endpoint;
+	}
+
+	function validateReceipt() {
+		$response = $this->makeRequest();
+		$decoded_response = $this->decodeResponse($response);
+		if (!isset($decoded_response->status) || $decoded_response->status != 0) {
+			throw new Exception('Invalid receipt. Status code: ' . (!empty($decoded_response->status) ? $decoded_response->status : 'N/A'));
+		}
+		if (!is_object($decoded_response)) {
+			throw new Exception('Invalid response data');
+		}
+		return $decoded_response->receipt;
+	}
+
+	private function encodeRequest() {
+		return json_encode(array('receipt-data' => $this->getReceipt()));
+	}
+
+	private function decodeResponse($response) {
+		return json_decode($response);
+	}
+
+	private function makeRequest() {
+		$ch = curl_init($this->endpoint);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+		curl_setopt($ch, CURLOPT_POST, true);
+		curl_setopt($ch, CURLOPT_POSTFIELDS, $this->encodeRequest());
+		$response = curl_exec($ch);
+		$errno = curl_errno($ch);
+		$errmsg = curl_error($ch);
+		curl_close($ch);
+		if ($errno != 0) {
+			throw new Exception($errmsg, $errno);
+		}
+		return $response;
+	}
+
+}
+
+class Shop_Model {
+
+	var $platform = '';
+	var $endpointUrl = '';
+
+	function __construct($_platform) {
+		$this->platform;
+
+		if (strtolower($this->platform) == 'ios') {
+			$this->endpointUrl = 'https://sandbox.itunes.apple.com/verifyReceipt';
+			//$this->endpointUrl = 'https://buy.itunes.apple.com/verifyReceipt';
+		}
+	}
+
+	function getAmountDiamond() {
+		$app = \Slim\Slim::getInstance();
+		$request = $app->request();
+
+		$product = $request->params('product');
+		$item = explode('_', $product);
+
+		return intval($item[0]);
+	}
+
+}

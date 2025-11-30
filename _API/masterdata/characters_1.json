@@ -1,0 +1,523 @@
+[
+    {
+        "id": 1,
+        "name": "ERP",
+        "lifespan": "3 DAYS",
+        "target": "WOOD",
+        "ability": "PLANTING",
+        "speed": "MEDIUM",
+        "speciality": "Gives an extra day of life to a monster.",
+        "level": "asset/img/char/level/Lv.1.png",
+        "type": "COMMON",
+        "infoImage": "asset/img/char/with-egg/Erp.png",
+        "stats": {
+            "grade": "D",
+            "job": "explorer",
+            "lifespanday": "3"
+        },
+        "action": {
+            "target": ["wood"],
+            "ability": ["explorer"],
+            "duration": "2 hours"
+        },
+        "attack": {
+            "peran": "batu",
+            "damage": 34,
+            "hp": 238
+        }
+    }, {
+        "id": 2,
+        "name": "SCOLOCLAW",
+        "lifespan": "4 DAYS",
+        "target": "STONE",
+        "ability": "EXPLORING",
+        "speed": "SLOW",
+        "speciality": "Bonus stone incubator for 10 eggs hatched.",
+        "level": "asset/img/char/level/Lv.1.png",
+        "type": "COMMON",
+        "infoImage": "asset/img/char/with-egg/Scoloclaw.png",
+        "stats": {
+            "grade": "D",
+            "job": "explorer",
+            "lifespanday": "4"
+        },
+        "action": {
+            "target": ["stone"],
+            "ability": ["explorer"],
+            "duration": "4 hours"
+        },
+        "attack": {
+            "peran": "gunting",
+            "damage": 33,
+            "hp": 321
+        }
+    }, {
+        "id": 3,
+        "name": "THOROD",
+        "lifespan": "3 DAYS",
+        "target": "WOOD",
+        "ability": "LOGGING",
+        "speed": "MEDIUM",
+        "speciality": "Bonus one decoration item (for first logging completed).",
+        "level": "asset/img/char/level/Lv.1.png",
+        "type": "COMMON",
+        "infoImage": "asset/img/char/with-egg/Thorod.png",
+        "stats": {
+            "grade": "D",
+            "job": "destroyer",
+            "lifespanday": "3"
+        },
+        "action": {
+            "target": ["wood"],
+            "ability": ["destroyer"],
+            "duration": "2 hours"
+        },
+        "attack": {
+            "peran": "kertas",
+            "damage": 22,
+            "hp": 336
+        }
+    }, {
+        "id": 4,
+        "name": "PLUA",
+        "lifespan": "3 DAYS",
+        "target": "STONE",
+        "ability": "MINING",
+        "speed": "RAPID",
+        "speciality": "Bonus 10 coin for every eggs hatched (after 10 eggs hatched).",
+        "level": "asset/img/char/level/Lv.1.png",
+        "type": "COMMON",
+        "infoImage": "asset/img/char/with-egg/Plua.png",
+        "stats": {
+            "grade": "D",
+            "job": "destroyer",
+            "lifespanday": "3"
+        },
+        "action": {
+            "target": ["stone"],
+            "ability": ["destroyer"],
+            "duration": "1 hours"
+        },
+        "attack": {
+            "peran": "batu",
+            "damage": 28,
+            "hp": 267
+        }
+    }, {
+        "id": 5,
+        "name": "EOS",
+        "lifespan": "3 DAYS",
+        "target": "GOLD",
+        "ability": "MINING",
+        "speed": "MEDIUM",
+        "speciality": "Bonus diamonds (for every mining completed).",
+        "level": "asset/img/char/level/Lv.1.png",
+        "type": "COMMON",
+        "infoImage": "asset/img/char/with-egg/Eos.png",
+        "stats": {
+            "grade": "D",
+            "job": "destroyer",
+            "lifespanday": "3"
+        },
+        "action": {
+            "target": ["gold"],
+            "ability": ["destroyer"],
+            "duration": "2 hours"
+        },
+        "attack": {
+            "peran": "batu",
+            "damage": 38,
+            "hp": 213
+        }
+    }, {
+        "id": 6,
+        "name": "KAYERITH",
+        "lifespan": "3 DAYS",
+        "target": "GOLD",
+        "ability": "EXPLORING",
+        "speed": "MEDIUM",
+        "speciality": "Bonus 5 coin for every eggs hatched (after 10 eggs hatched).",
+        "level": "asset/img/char/level/Lv.1.png",
+        "type": "COMMON",
+        "infoImage": "asset/img/char/with-egg/Kayerith.png",
+        "stats": {
+            "grade": "D",
+            "job": "explorer",
+            "lifespanday": "3"
+        },
+        "action": {
+            "target": ["gold"],
+            "ability": ["explorer"],
+            "duration": "2 hours"
+        },
+        "attack": {
+            "peran": "batu",
+            "damage": 22,
+            "hp": 240
+        }
+    }, {
+        "id": 7,
+        "name": "STARKAD",
+        "lifespan": "4 DAYS",
+        "target": "WOOD",
+        "ability": "LOGGING",
+        "speed": "SLOW",
+        "speciality": "Bonus lava incubator for 15 eggs hatched.",
+        "level": "asset/img/char/level/Lv.1.png",
+        "type": "COMMON",
+        "infoImage": "asset/img/char/with-egg/Starkad.png",
+        "stats": {
+            "grade": "D",
+            "job": "destroyer",
+            "lifespanday": "4"
+        },
+        "action": {
+            "target": ["wood"],
+            "ability": ["destroyer"],
+            "duration": "4 hours"
+        },
+        "attack": {
+            "peran": "gunting",
+            "damage": 36,
+            "hp": 352
+        }
+    }, {
+        "id": 8,
+        "name": "ASKETIL",
+        "lifespan": "5 DAYS",
+        "target": "WOOD",
+        "ability": "PLANTING",
+        "speed": "SLOW",
+        "speciality": "A prize of mini incubator after Asketil is hatched.",
+        "level": "asset/img/char/level/Lv.1.png",
+        "type": "COMMON",
+        "infoImage": "asset/img/char/with-egg/Asketil.png",
+        "stats": {
+            "grade": "D",
+            "job": "explorer",
+            "lifespanday": "5"
+        },
+        "action": {
+            "target": ["wood"],
+            "ability": ["explorer"],
+            "duration": "4 hours"
+        },
+        "attack": {
+            "peran": "kertas",
+            "damage": 37,
+            "hp": 378
+        }
+    }, {
+        "id": 9,
+        "name": "GLAUCA",
+        "lifespan": "3 DAYS",
+        "target": "STONE",
+        "ability": "EXPLORING",
+        "speed": "MEDIUM",
+        "speciality": "Bonus 8 coin for every eggs hatched (after 15 eggs hatched).",
+        "level": "asset/img/char/level/Lv.1.png",
+        "type": "COMMON",
+        "infoImage": "asset/img/char/with-egg/Glauca.png",
+        "stats": {
+            "grade": "D",
+            "job": "explorer",
+            "lifespanday": "3"
+        },
+        "action": {
+            "target": ["stone"],
+            "ability": ["explorer"],
+            "duration": "2 hours"
+        },
+        "attack": {
+            "peran": "kertas",
+            "damage": 18,
+            "hp": 421
+        }
+    }, {
+        "id": 10,
+        "name": "GNUPI",
+        "lifespan": "4 DAYS",
+        "target": "STONE",
+        "ability": "MINING",
+        "speed": "SLOW",
+        "speciality": "Bonus diamonds (for every mining completed).",
+        "level": "asset/img/char/level/Lv.1.png",
+        "type": "COMMON",
+        "infoImage": "asset/img/char/with-egg/Gnupi.png",
+        "stats": {
+            "grade": "D",
+            "job": "destroyer",
+            "lifespanday": "4"
+        },
+        "action": {
+            "target": ["stone"],
+            "ability": ["destroyer"],
+            "duration": "4 hours"
+        },
+        "attack": {
+            "peran": "gunting",
+            "damage": 24,
+            "hp": 418
+        }
+    }, {
+        "id": 11,
+        "name": "KRYTENITES",
+        "lifespan": "4 DAYS",
+        "target": "GOLD",
+        "ability": "EXPLORING",
+        "speed": "SLOW",
+        "speciality": "Gives extra 2 days of life to a monster (after 10 eggs hatched).",
+        "level": "asset/img/char/level/Lv.1.png",
+        "type": "COMMON",
+        "infoImage": "asset/img/char/with-egg/Krytenites.png",
+        "stats": {
+            "grade": "D",
+            "job": "explorer",
+            "lifespanday": "4"
+        },
+        "action": {
+            "target": ["gold"],
+            "ability": ["explorer"],
+            "duration": "4 hours"
+        },
+        "attack": {
+            "peran": "kertas",
+            "damage": 26,
+            "hp": 432
+        }
+    }, {
+        "id": 12,
+        "name": "ORODOCUS",
+        "lifespan": "4 DAYS",
+        "target": "GOLD",
+        "ability": "MINING",
+        "speed": "SLOW",
+        "speciality": "Bonus holy incubator for 20 eggs hatched. Bonus 100 coin for 10 eggs hatched.",
+        "level": "asset/img/char/level/Lv.1.png",
+        "type": "COMMON",
+        "infoImage": "asset/img/char/with-egg/Orodocus.png",
+        "stats": {
+            "grade": "D",
+            "job": "destroyer",
+            "lifespanday": "4"
+        },
+        "action": {
+            "target": ["gold"],
+            "ability": ["destroyer"],
+            "duration": "4 hours"
+        },
+        "attack": {
+            "peran": "gunting",
+            "damage": 35,
+            "hp": 345
+        }
+    }, {
+        "id": 13,
+        "name": "AEREL",
+        "lifespan": "6 DAYS",
+        "target": "STONE & GOLD",
+        "ability": "MINING",
+        "speed": "RAPID",
+        "speciality": "Bonus 12 coin for every eggs hatched (after 10 eggs hatched).",
+        "level": "asset/img/char/level/Lv.2.png",
+        "type": "RARE",
+        "infoImage": "asset/img/char/with-egg/Aerel.png",
+        "stats": {
+            "grade": "C",
+            "job": "destroyer",
+            "lifespanday": "6"
+        },
+        "action": {
+            "target": ["stone", "gold"],
+            "ability": ["destroyer"],
+            "duration": "1 hours"
+        },
+        "attack": {
+            "peran": "kertas",
+            "damage": 32,
+            "hp": 309
+        }
+    }, {
+        "id": 14,
+        "name": "EROGLU",
+        "lifespan": "6 DAYS",
+        "target": "STONE & GOLD",
+        "ability": "MINING",
+        "speed": "RAPID",
+        "speciality": "Bonus 10 coin for every eggs hatched (after 5 eggs hatched).",
+        "level": "asset/img/char/level/Lv.2.png",
+        "type": "RARE",
+        "infoImage": "asset/img/char/with-egg/Eroglu.png",
+        "stats": {
+            "grade": "C",
+            "job": "destroyer",
+            "lifespanday": "6"
+        },
+        "action": {
+            "target": ["stone", "gold"],
+            "ability": ["destroyer"],
+            "duration": "1 hours"
+        },
+        "attack": {
+            "peran": "kertas",
+            "damage": 25,
+            "hp": 404
+        }
+    }, {
+        "id": 15,
+        "name": "RHADON",
+        "lifespan": "8 DAYS",
+        "target": "WOOD",
+        "ability": "LOGGING",
+        "speed": "SLOW",
+        "speciality": "Prize of 2 decoration items after Rhadon is hatched.",
+        "level": "asset/img/char/level/Lv.2.png",
+        "type": "RARE",
+        "infoImage": "asset/img/char/with-egg/Rhadon.png",
+        "stats": {
+            "grade": "C",
+            "job": "destroyer",
+            "lifespanday": "8"
+        },
+        "action": {
+            "target": ["wood"],
+            "ability": ["destroyer"],
+            "duration": "4 hours"
+        },
+        "attack": {
+            "peran": "gunting",
+            "damage": 28,
+            "hp": 492
+        }
+    }, {
+        "id": 16,
+        "name": "CHIRON",
+        "lifespan": "7 DAYS",
+        "target": "STONE",
+        "ability": "MINING",
+        "speed": "MEDIUM",
+        "speciality": "Bonus 15 coin for every eggs hatched (after 15 eggs hatched).",
+        "level": "asset/img/char/level/Lv.2.png",
+        "type": "RARE",
+        "infoImage": "asset/img/char/with-egg/Chiron.png",
+        "stats": {
+            "grade": "C",
+            "job": "destroyer",
+            "lifespanday": "7"
+        },
+        "action": {
+            "target": ["stone"],
+            "ability": ["destroyer"],
+            "duration": "2 hours"
+        },
+        "attack": {
+            "peran": "gunting",
+            "damage": 29,
+            "hp": 486
+        }
+    }, {
+        "id": 17,
+        "name": "LYTH",
+        "lifespan": "7 DAYS",
+        "target": "GOLD",
+        "ability": "MINING",
+        "speed": "MEDIUM",
+        "speciality": "Gives extra 2 days of life to a monster.",
+        "level": "asset/img/char/level/Lv.2.png",
+        "type": "RARE",
+        "infoImage": "asset/img/char/with-egg/Lyth.png",
+        "stats": {
+            "grade": "C",
+            "job": "destroyer",
+            "lifespanday": "7"
+        },
+        "action": {
+            "target": ["gold"],
+            "ability": ["destroyer"],
+            "duration": "2 hours"
+        },
+        "attack": {
+            "peran": "batu",
+            "damage": 40,
+            "hp": 306
+        }
+    }, {
+        "id": 18,
+        "name": "DRAKKAR",
+        "lifespan": "11 DAYS",
+        "target": "WOOD",
+        "ability": "BOTH",
+        "speed": "MEDIUM",
+        "speciality": "Bonus 18 coin for every eggs hatched (after 10 eggs hatched).",
+        "level": "asset/img/char/level/Lv.3.png",
+        "type": "EPIC",
+        "infoImage": "asset/img/char/with-egg/Drakkar.png",
+        "stats": {
+            "grade": "B",
+            "job": "both",
+            "lifespanday": "11"
+        },
+        "action": {
+            "target": ["wood"],
+            "ability": ["explorer", "destroyer"],
+            "duration": "2 hours"
+        },
+        "attack": {
+            "peran": "gunting",
+            "damage": 31,
+            "hp": 555
+        }
+    }, {
+        "id": 19,
+        "name": "AQUILA",
+        "lifespan": "10 DAYS",
+        "target": "STONE & GOLD",
+        "ability": "EXPLORING",
+        "speed": "RAPID",
+        "speciality": "Bonus 18 coin for every eggs hatched (after 10 eggs hatched).",
+        "level": "asset/img/char/level/Lv.3.png",
+        "type": "EPIC",
+        "infoImage": "asset/img/char/with-egg/Aquilla.png",
+        "stats": {
+            "grade": "B",
+            "job": "explorer",
+            "lifespanday": "10"
+        },
+        "action": {
+            "target": ["stone", "gold"],
+            "ability": ["explorer"],
+            "duration": "1 hours"
+        },
+        "attack": {
+            "peran": "batu",
+            "damage": 46,
+            "hp": 420
+        }
+    }, {
+        "id": 20,
+        "name": "NICTIS",
+        "lifespan": "13 DAYS",
+        "target": "ALL",
+        "ability": "ALL",
+        "speed": "RAPID",
+        "speciality": "Bonus 25 coin for every eggs hatched (after 10 eggs hatched). Gives extra 3 days of life to a monster.",
+        "level": "asset/img/char/level/Lv.4.png",
+        "type": "LEGEND",
+        "infoImage": "asset/img/char/with-egg/Nictis.png",
+        "stats": {
+            "grade": "A",
+            "job": "both",
+            "lifespanday": "13"
+        },
+        "action": {
+            "target": ["wood", "stone", "gold"],
+            "ability": ["explorer", "destroyer"],
+            "duration": "1 hours"
+        },
+        "attack": {
+            "peran": "none",
+            "damage": 88,
+            "hp": 888
+        }
+    }
+]

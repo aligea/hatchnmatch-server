@@ -1,0 +1,630 @@
+<?php
+/**
+ * All About Minigame
+ */
+class MinigameController {
+	public static function fetchData() {
+		$app = \Slim\Slim::getInstance();
+		$request = $app->request();
+
+		$playerId = XMI::identifyRequest();
+		$regionId = $request->params('regionId');
+
+		$minigameService = new Minigame_Service($regionId, $playerId);
+
+		//-- cek golden helper
+		$goldenchar = new stdClass();
+		$charService = new Character_Service();
+		$playerChars = $charService->getAllPlayerCharacters();
+		$temp = array();
+		foreach ($playerChars as $key => $value) {
+			if ($value->eggclass == 'golden' && $value->stage == $regionId) {
+				$goldenchar = $value;
+
+				$temp[] = $value->char_id;
+			}
+		}
+
+		$gcid = 0;
+		if (count($temp) > 0) {
+			$idx = rand(0, count($temp) - 1);
+			$gcid = $temp[$idx];
+		}
+
+		$output = array(
+			'MinigameData' => $minigameService->minigameData,
+			'PlayerInfo' => Player_Model::getPlayerInfo(),
+			'Settings' => $minigameService->getSetings(),
+			'GoldenHelper' => $gcid
+		);
+		echo json_encode($output);
+	}
+
+	/**
+	 * sess digunakan agar mencegah claim reward menang bisa lebih dari sekali
+	 */
+	public static function useEnergy() {
+		$app = \Slim\Slim::getInstance();
+		$request = $app->request();
+
+		$playerId = XMI::identifyRequest();
+		$regionId = $request->params('regionId');
+
+		$minigameService = new Minigame_Service($regionId, $playerId);
+
+		$totalEnergy = intval($minigameService->minigameData->totalEnergy);
+		if ($totalEnergy < 1) {
+			return false;
+		}
+
+		$tempEnergy = $totalEnergy - 1;
+		if ($tempEnergy == 4) {
+			$minigameService->minigameData->startCountdown = date(clientDateFormat);
+		}
+
+		$minigameService->minigameData->sess = $minigameService->generateSession();
+		$minigameService->minigameData->lastUsed = date(clientDateFormat);
+		$minigameService->minigameData->totalEnergy = $tempEnergy;
+		//$minigameService->save();
+
+		XMI::begin();
+		try {
+			$player = XMI::load('player', $playerId);
+			$player->mg_log = date(serverDateFormat);
+
+			//-- save player data
+			XMI::store($player);
+
+			//-- simpan minigame data
+			$minigameService->save();
+
+			XMI::commit();
+		} catch (Exception $e) {
+			XMI::rollback();
+			$app->halt('500', $e->getMessage());
+			$app->stop();
+		}
+		XMI::close();
+
+		$output = array(
+			'MinigameData' => $minigameService->minigameData,
+			'PlayerInfo' => Player_Model::getPlayerInfo()
+		);
+		echo json_encode($output);
+	}
+
+	public static function submitScore() {
+		$app = \Slim\Slim::getInstance();
+		$request = $app->request();
+
+		$playerId = XMI::identifyRequest();
+		$regionId = $request->params('regionId');
+		$player = XMI::load('player', $playerId);
+
+		$minigameService = new Minigame_Service($regionId, $playerId);
+		$settings = $minigameService->getSetings();
+
+		$totalTime = intval($request->params('totalTime'));
+		$reward = intval($settings->productsPrice->reward);
+		$stage = $regionId;
+		$sess = $request->params('sess');
+
+		//-- validasi session
+		if ($sess !== $minigameService->minigameData->sess || $totalTime == 0) {
+			return false;
+		}
+
+		//-- inject to prevent speed hack
+		if ($totalTime < 70) {
+			$hackdetection = XMI::dispense('hackdetection');
+			$hackdetection->player_id = $playerId;
+			$hackdetection->totaltime = $totalTime;
+			XMI::store($hackdetection);
+			return false;
+		}
+
+		//-- khusus nursalim = 1489
+		if ($playerId == 1489 && $totalTime < 95) {
+			//return false;
+		}
+
+		//-- tambahkan reward coin untuk player
+		$player->diamonds = intval($player->diamonds) + $reward;
+		$player->mg_win = intval($player->mg_win) + 1;
+
+		//-- update score minigame
+		$lastScore = intval($minigameService->minigameData->bestTime);
+		if ($lastScore > $totalTime || $lastScore == 0) {
+			$minigameService->minigameData->bestWave = $regionId;
+			$minigameService->minigameData->bestTime = $lastScore;
+
+			$player->mg_score = $totalTime;
+			$player->mg_stage = $regionId;
+		}
+
+		//-- perhitungan minigame score
+		$minigamescore = XMI::dispense('minigamescore');
+		$minigamescore->player_id = $player->id;
+		$minigamescore->username = $player->username;
+		$minigamescore->stage = $regionId;
+		$minigamescore->timescore = $totalTime;
+		$minigamescore->datetime = date(serverDateFormat);
+
+		XMI::begin();
+		try {
+			//-- save player data
+			XMI::store($player);
+
+			//-- simpan minigamescore
+			XMI::store($minigamescore);
+
+			//-- simpan minigame data
+			$minigameService->minigameData->sess = $minigameService->generateSession();
+			$minigameService->save();
+
+			XMI::commit();
+		} catch (Exception $e) {
+			XMI::rollback();
+			$app->halt('500', $e->getMessage());
+			$app->stop();
+		}
+		XMI::close();
+
+		$output = array(
+			'MinigameData' => $minigameService->minigameData,
+			'PlayerInfo' => Player_Model::getPlayerInfo()
+		);
+		echo json_encode($output);
+	}
+
+	static function checkIsDeviceRooted() {
+		$app = \Slim\Slim::getInstance();
+		$request = $app->request();
+
+		$playerId = XMI::identifyRequest();
+		$isRooted = intval($request->params('rooted'));
+
+		XMI::begin();
+		try {
+			XMI::exec("UPDATE player SET is_rooted =? WHERE id = ?", array(
+				$isRooted,
+				$playerId
+			));
+			XMI::commit();
+		} catch (Exception $e) {
+			XMI::rollback();
+			$app->halt('500', $e->getMessage());
+			$app->stop();
+		}
+		XMI::close();
+	}
+
+	static function hackingtools() {
+		$app = \Slim\Slim::getInstance();
+		$request = $app->request();
+
+		$playerId = XMI::identifyRequest();
+		$hackingtools = XMI::dispense('hackingtools');
+		$hackingtools->player_id = $playerId;
+		$hackingtools->name = $request->params('name');
+		$hackingtools->datetime = date(serverDateFormat);
+
+		XMI::begin();
+		try {
+			XMI::store($hackingtools);
+			XMI::commit();
+		} catch (Exception $e) {
+			XMI::rollback();
+			$app->halt('500', $e->getMessage());
+			$app->stop();
+		}
+		XMI::close();
+	}
+
+	public static function refillEnergy() {
+		$app = \Slim\Slim::getInstance();
+		$request = $app->request();
+
+		$playerId = XMI::identifyRequest();
+		$regionId = $request->params('regionId');
+
+		$player = XMI::load('player', $playerId);
+
+		$minigameService = new Minigame_Service($regionId, $playerId);
+		$settings = $minigameService->getSetings();
+		$price = intval($settings->productsPrice->refill);
+
+		if (intval($player->diamonds) < $price) {
+			return false;
+		}
+
+		//-- kurangi diamond player
+		$player->diamonds = intval($player->diamonds) - $price;
+
+		//-- tambahkan energi player jadi 5
+		$minigameService->minigameData->lastUsed = date(clientDateFormat);
+		$minigameService->minigameData->totalEnergy = 5;
+		$minigameService->minigameData->startCountdown = date(clientDateFormat);
+
+		XMI::begin();
+		try {
+			//-- save player data
+			XMI::store($player);
+
+			//-- simpan minigame data
+			$minigameService->save();
+
+			XMI::commit();
+		} catch (Exception $e) {
+			XMI::rollback();
+			$app->halt('500', $e->getMessage());
+			$app->stop();
+		}
+		XMI::close();
+
+		$output = array(
+			'MinigameData' => $minigameService->minigameData,
+			'PlayerInfo' => Player_Model::getPlayerInfo()
+		);
+		echo json_encode($output);
+	}
+
+	public static function continueWave() {
+		$app = \Slim\Slim::getInstance();
+		$request = $app->request();
+
+		$playerId = XMI::identifyRequest();
+		$regionId = $request->params('regionId');
+
+		$player = XMI::load('player', $playerId);
+		$minigameService = new Minigame_Service($regionId, $playerId);
+		$settings = $minigameService->getSetings();
+		$price = intval($settings->productsPrice->continueWave);
+
+		if (intval($player->diamonds) < $price) {
+			return false;
+		}
+
+		//-- kurangi diamond player
+		$player->diamonds = intval($player->diamonds) - $price;
+
+		XMI::begin();
+		try {
+			//-- save player data
+			XMI::store($player);
+
+			XMI::commit();
+		} catch (Exception $e) {
+			XMI::rollback();
+			$app->halt('500', $e->getMessage());
+			$app->stop();
+		}
+		XMI::close();
+
+		$output = array(
+			'MinigameData' => $minigameService->minigameData,
+			'PlayerInfo' => Player_Model::getPlayerInfo()
+		);
+		echo json_encode($output);
+	}
+
+	public static function finishWave() {
+		$app = \Slim\Slim::getInstance();
+		$request = $app->request();
+
+		$regionId = intval($request->params('regionId'));
+		$waveNo = intval($request->params('waveNo'));
+		$isCompleted = intval($request->params('isCompleted'));
+		$startWave = intval($request->params('start'));
+		$end = intval($request->params('end'));
+
+		$minigameService = new Minigame_Service($regionId, $playerId);
+		$minigamedata = $minigameService->minigameData;
+
+		$sessid = $minigamedata->sess;
+
+		$waveLog = new stdClass();
+		$waveLog->name = "Wave " . $waveNo;
+		$waveLog->totalTime = ($end - $startWave);
+		$waveLog->startTime = date(serverDateFormat, $startWave);
+		$waveLog->finishTime = date(serverDateFormat, $end);
+		$waveLog->isCompleted = $isCompleted;
+
+		$record = new Minigame_Record($sessid, $regionId);
+		$record->addWaveLog($waveLog);
+		//$record->data->timeLeft = intval($record->data->timeLeft) - intval($waveLog->totalTime);
+		//$record->saveData();
+
+		$output = array(
+			'countdown' => $record->data->timeLeft,
+			'counter' => $record->data->totalTime,
+			'sessid' => $sessid,
+			'wave' => $record->data->stage
+		);
+		echo json_encode($output);
+	}
+
+	public static function timer() {
+		$app = \Slim\Slim::getInstance();
+		$request = $app->request();
+
+		$playerId = XMI::identifyRequest();
+
+		$regionId = intval($request->params('regionId'));
+		$startWave = intval($request->params('start'));
+
+		//$waveNo = intval($request->params('waveNo'));
+		$counter = intval($request->params('counter'));
+		//$countdown = intval($request->params('countdown'));
+
+		$minigameService = new Minigame_Service($regionId, $playerId);
+		//$settings = $minigameService->getSetings();
+		$minigamedata = $minigameService->minigameData;
+
+		//$timePerWave = intval($settings->speedGame->duration);
+		$sessid = $minigamedata->sess;
+
+		$record = new Minigame_Record($sessid, $regionId);
+		$lastTimer = intval($record->data->totalTime);
+		$timeLeft = intval($record->data->timeLeft);
+
+		$now = time();
+		$counter = $lastTimer + ($now - $startWave);
+		$countdown = $timeLeft - ($now - $startWave);
+
+		if ($startWave == 0) {
+			$startWave = $now - 1;
+			$countdown = $timeLeft - 1;
+			$counter = $lastTimer + 1;
+		}
+
+		$record->saveData();
+
+		$output = array(
+			'start' => $startWave,
+			'end' => $now,
+			'countdown' => $countdown,
+			'counter' => $counter,
+			'sessid' => $sessid,
+			'wave' => $record->data->stage,
+			'end' => $now,
+			'lastTimer' => $lastTimer,
+			'timeLeft' => $timeLeft
+		);
+		echo json_encode($output);
+	}
+
+}
+
+/**
+ * Minigame Record
+ */
+class Minigame_Record {
+	var $playerId = 0;
+	var $directoryPath = '';
+	var $filePath = '';
+	var $data = stdClass;
+	var $sessid = '';
+	var $regionId = 0;
+
+	function __construct($sessid, $regionId, $playerId = null) {
+		if ($playerId == null) {
+			$this->playerId = XMI::identifyRequest();
+		} else {
+			$this->playerId = $playerId;
+		}
+		$this->regionId = intval($regionId);
+		$this->sessid = $sessid;
+
+		//-- cek folder minigame record
+		$rootPath = realpath(BASEPATH . '/..');
+		$directoryPath = $rootPath . '/minigame-record';
+		if (!is_dir($directoryPath)) {
+			mkdir($directoryPath);
+		}
+
+		$getDate = function($sessid) {
+			$tahun = substr($sessid, 0, 4);
+			$bulan = substr($sessid, 4, 2);
+			$hari = substr($sessid, 6, 2);
+			return $tahun . '-' . $bulan . '-' . $hari;
+		};
+		$todayDir = $directoryPath . '/' . $getDate($sessid);
+		if (!is_dir($todayDir)) {
+			mkdir($todayDir);
+		}
+
+		//-- cek folder player ada gak
+		$playerDir = $todayDir . '/' . $this->playerId;
+		if (!is_dir($playerDir)) {
+			mkdir($playerDir);
+		}
+
+		$filename = $this->regionId . '-' . $sessid . '.json';
+		$this->directoryPath = $playerDir;
+		$this->filePath = $this->directoryPath . '/' . $filename;
+
+		if (!is_file($this->filePath)) {
+			$this->createNewRecord();
+		}
+
+		$this->data = json_decode(file_get_contents($this->filePath));
+	}
+
+	private function createNewRecord() {
+		$minigameService = new Minigame_Service($this->regionId, $this->playerId);
+		$settings = $minigameService->getSetings();
+		$timePerWave = intval($settings->speedGame->duration);
+
+		$obj = new stdClass();
+		$obj->sessid = $this->sessid;
+		$obj->waveLog = array();
+		$obj->continueLog = new stdClass();
+		$obj->totalTime = 0;
+		$obj->isComplete = 0;
+		$obj->stage = $this->regionId;
+		$obj->timeLeft = $timePerWave;
+
+		file_put_contents($this->filePath, json_encode($obj, JSON_PRETTY_PRINT));
+	}
+
+	public function saveData() {
+		file_put_contents($this->filePath, json_encode($this->data, JSON_PRETTY_PRINT));
+	}
+
+	public function addWaveLog($log) {
+		$waveLogs = array_values($this->data->waveLog);
+		$waveLogs[] = $log;
+
+		$this->data->waveLog = $waveLogs;
+		$this->data->totalTime = intval($this->data->totalTime) + intval($log->totalTime);
+		$this->data->timeLeft = intval($this->data->timeLeft) - intval($log->totalTime);
+
+		file_put_contents($this->filePath, json_encode($this->data, JSON_PRETTY_PRINT));
+	}
+
+}
+
+/**
+ * Minigame service
+ */
+class Minigame_Service {
+	var $regionId = 0;
+	var $playerId = 0;
+	var $filePath = '';
+	var $playerObj = stdClass;
+	var $minigameData = stdClass;
+
+	/**
+	 * @var integer  2 * 3600; 2 jam
+	 */
+	//var $energyTime = 600;
+	var $energyTime = 7200;
+
+	function __construct($regionId, $playerId = null) {
+		if ($playerId == null) {
+			$this->playerId = XMI::identifyRequest();
+		} else {
+			$this->playerId = $playerId;
+		}
+
+		//$this->playerObj = XMI::load('player', $playerId);
+
+		$this->regionId = $regionId;
+		$directoryPath = Player_Model::getDirectory($playerId);
+		$this->filePath = $directoryPath . "/minigame.data";
+
+		if (!is_file($this->filePath)) {
+			$this->setupMinigame();
+		}
+
+		$this->minigameData = $this->getData();
+	}
+
+	private function getData() {
+		$file = file_get_contents($this->filePath);
+		$output = json_decode($file);
+		$result = new stdClass();
+
+		//-- lakukan normalisasi data
+		foreach ($output as $key => $value) {
+			if ($value->id == $this->regionId) {
+				$tempEnergy = intval($value->totalEnergy);
+				if ($tempEnergy < 5) {
+					//-- hitung ulang berapa energy
+					$now = time();
+					$start = strtotime($value->startCountdown);
+					$energytime = $this->energyTime;
+					$newStartCountdown = $value->startCountdown;
+
+					//-- cari berapa banyak energy yg udah bertambah
+					$newEnergy = floor(($now - $start) / $energytime);
+
+					//-- tambahkan ke energy sebelumnya
+					$totalEnergy = $newEnergy + intval($value->totalEnergy);
+					if ($totalEnergy >= 5) {
+						$totalEnergy = 5;
+					} else {
+						//-- kalkulasikan berapa countdown nya setelah penambahan energy
+						$newCountdown = $start + ($newEnergy * $energytime);
+						$newStartCountdown = date(clientDateFormat, $newCountdown);
+					}
+
+					//-- binding new energy ke object nya
+					$value->totalEnergy = $totalEnergy;
+					$value->startCountdown = $newStartCountdown;
+				}
+
+				$result = $value;
+			}
+		}
+
+		file_put_contents($this->filePath, json_encode(array_values($output)));
+
+		return $result;
+	}
+
+	private function setupMinigame() {
+		$output = array();
+
+		$createMasterData = function($id) {
+			$obj = new stdClass();
+
+			/**
+			 * id as integer
+			 * ngikutin id dari tiap region di island
+			 * 1 = atea, 2 = oidur, 3 = frusth, 4 = routh
+			 */
+
+			$obj->id = $id;
+			$obj->totalEnergy = 5;
+			//$obj->serverTime = strtotime(date(clientDateFormat));
+			$obj->startCountdown = date(clientDateFormat);
+			//$obj->isAvailable = 0;
+			$obj->lastUsed = date(clientDateFormat);
+			$obj->bestWave = 0;
+			$obj->bestTime = 0;
+			$obj->sess = $this->generateSession();
+
+			return $obj;
+		};
+
+		for ($i = 0; $i < 4; $i++) {
+			$output[] = $createMasterData($i + 1);
+		}
+
+		file_put_contents($this->filePath, json_encode(array_values($output)));
+	}
+
+	function generateSession() {
+		//return substr(sha1(time()), 0, 4);
+		//return md5(time());
+
+		$sessid = date('YmdHis');
+		$obj = new Minigame_Record($sessid, $this->regionId);
+
+		return $sessid;
+	}
+
+	function save() {
+		$file = file_get_contents($this->filePath);
+		$output = json_decode($file);
+		$result = array();
+		foreach ($output as $key => $value) {
+			if ($value->id == $this->minigameData->id) {
+				$value = $this->minigameData;
+			}
+			$result[$key] = $value;
+		}
+		file_put_contents($this->filePath, json_encode(array_values($result)));
+	}
+
+	function getSetings() {
+		$filePath = BASEPATH . '/modules/minigame.json';
+		$file = file_get_contents($filePath);
+		$output = json_decode($file);
+
+		return $output;
+	}
+
+}

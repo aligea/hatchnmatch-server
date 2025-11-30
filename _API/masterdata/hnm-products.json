@@ -1,0 +1,39 @@
+[
+    {
+        "id": 1,
+        "name": "2x-score",
+        "description": "Double the score.",
+        "price": 8
+    }, {
+        "id": 2,
+        "name": "Eliminate one char",
+        "description": "Eliminate selected character \n with five other characters.",
+        "price": 8
+    }, {
+        "id": 3,
+        "name": "Reset",
+        "description": "Randomize the rubic to \n default arrangement.",
+        "price": 5
+    }, {
+        "id": 4,
+        "name": "Dynamite",
+        "description": "Destroy a round \n selected character.",
+        "price": 5
+    }, {
+        "id": 5,
+        "name": "Swap",
+        "description": "Swap targeted \n character's position",
+        "price": 5
+    }, {
+        "id": 6,
+        "name": "clear one char",
+        "description": "Destroy all similiar character \n in one rubic's side",
+        "price": 6
+    },
+    {
+        "id": 7,
+        "name": "10 Moves",
+        "description": "Expand 10 moves",
+        "price": 5
+    }
+]

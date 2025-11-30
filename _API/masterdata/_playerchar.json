@@ -1,0 +1,28 @@
+{
+	"name": "AQUILA",
+	"lifespan": "10 DAYS",
+	"target": "STONE & GOLD",
+	"ability": "EXPLORING",
+	"speed": "RAPID",
+	"speciality": "Bonus 35% Reward After Hatching 10 Eggs",
+	"level": "asset/img/char/level/Lv.3.png",
+	"type": "EPIC",
+	"infoImage": "asset/img/char/details/19.png",
+	"stats": {
+		"grade": "B",
+		"job": "explorer",
+		"lifespanday": "10"
+	},
+	"$$hashKey": "object:182",
+	"code": "8D8DCD51",
+	"hatched": 1475127554000,
+	"hatchby": 5,
+	"parent": "jjjjjjjj",
+	"shareImg": "asset/img/icons/share_eggcode.png",
+	"isWithCode": 1,
+	"lifeEnd": 1475991554000,
+	"nickname": "AQUILA1",
+	"charId": 19,
+	"environtmentId": 1,
+	"id": 1
+}

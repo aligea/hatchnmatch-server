@@ -1,0 +1,42 @@
+{
+    "speedGame": {
+        "stage1": {
+            "group1": 1,
+            "group2": 2,
+            "group3": 3,
+            "moving": 20
+        },
+        "stage2": {
+            "group1": 1,
+            "group2": 2,
+            "group3": 3,
+            "moving": 20
+        },
+        "stage3": {
+            "group1": 1,
+            "group2": 2,
+            "group3": 3,
+            "moving": 20
+        },
+        "stage4": {
+            "group1": 1,
+            "group2": 2,
+            "group3": 3,
+            "moving": 20
+        },
+        "stage5": {
+            "group1": 1,
+            "group2": 2,
+            "group3": 3,
+            "moving": 20
+        },
+        "idle": 16,
+        "duration": 95,
+        "continueWave": 20
+    },
+    "productsPrice": {
+        "continueWave": 5,
+        "reward": 10,
+        "refill": 5
+    }
+}

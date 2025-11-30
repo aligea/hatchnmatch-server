@@ -1,0 +1,234 @@
+<?php
+
+class RewardController {
+
+	static function fetchRewardData() {
+		$output = array();
+		$app = \Slim\Slim::getInstance();
+		$request = $app->request();
+
+		$playerId = XMI::identifyRequest();
+		$eggcode = $request->params('eggcode');
+
+		$eggcodeObj = XMI::findOne('eggcode', 'code = ? AND player_id = ? ', array(
+			$eggcode,
+			$playerId
+		));
+
+		$charService = new Character_Service($playerId);
+		$thisChar = $charService->getChar($eggcodeObj->char_id);
+
+		$reward = new stdClass();
+		$reward->imagecharachter = $thisChar->infoImage;
+		$reward->nickname = $eggcodeObj->nickname;
+		$reward->codechar = $eggcodeObj->code;
+		if ($eggcodeObj->eggclass == 'golden') {
+			$reward->coinearned = number_format($eggcodeObj->used_by_premium_incubator * XMI::coinPerHatch());
+			$reward->totalcoins = number_format(($eggcodeObj->used_by_premium_incubator * XMI::coinPerHatch()) + $eggcodeObj->bc_sc);
+		} else {
+			$reward->coinearned = '0';
+			$reward->totalcoins = number_format($reward->totalcoins + $eggcodeObj->bc_sc);
+		}
+
+		$reward->specialitybonus = number_format($eggcodeObj->bc_sc);
+		$reward->numberofhatch = number_format($eggcodeObj->used_by_premium_incubator);
+
+		$reward->raritystar = $thisChar->level;
+		$reward->raritylevel = $thisChar->type;
+
+		$output = array('Reward' => $reward);
+		echo json_encode($output);
+	}
+
+	static function fetchRankingData() {
+
+		$playerid = XMI::identifyRequest();
+
+		$result = array();
+
+		$now = date(serverDateFormat);
+		$startMonth = date('Y-m-01 00:00:00');
+		$endMonth = date('Y-m-d 00:00:00', strtotime($startMonth . ' + 1 months'));
+
+		$sql = 'select username, coins 
+		from player 
+		where tester="0" 
+		order by coins desc limit 5';
+		$data1 = XMI::getAll($sql);
+		$array1 = array();
+		$header1 = array();
+		$header1[] = array(
+			'field' => 'username',
+			'alias' => 'Player'
+		);
+		$header1[] = array(
+			'field' => 'coins',
+			'alias' => 'Coin'
+		);
+		//$array1['id'] = 1;
+		$array1['judul'] = 'Top Coins';
+		$array1['data'] = $data1;
+		$array1['header'] = $header1;
+		$result[] = $array1;
+		unset($data1);
+
+		$sql2 = 'SELECT DISTINCT player.username, 
+        (select count(id) from eggcode where eggcode.player_id=player.id) as total_hatched 
+        FROM player INNER JOIN eggcode ON player.id = eggcode.player_id 
+        WHERE player.tester="0" 
+        ORDER by total_hatched DESC 
+        limit 5 ';
+		$sql2 = "SELECT DISTINCT A.id, A.username,
+        (
+        	SELECT COUNT(B.id) 
+        	FROM eggcode B 
+        	WHERE B.player_id = A.id 
+        	AND B.hatched_on >= '$startMonth' AND B.hatched_on < '$endMonth'
+        ) as total_hatched 
+        FROM player A 
+        WHERE A.tester = '0'
+        ORDER by total_hatched DESC 
+        limit 5 ";
+		$data2 = XMI::getAll($sql2);
+		$array2 = array();
+		$header2 = array(
+			array(
+				'field' => 'username',
+				'alias' => 'Player'
+			),
+			array(
+				'field' => 'total_hatched',
+				'alias' => 'Hatching'
+			)
+		);
+
+		//$array2['id'] = 2;
+		$array2['judul'] = "Top Active Hatcher (" . date('M-y') . ")";
+		$array2['data'] = $data2;
+		$array2['header'] = $header2;
+		$result[] = $array2;
+		unset($data2);
+
+		$sql3 = 'SELECT username, envi_point 
+		FROM player 
+		WHERE tester="0" 
+		ORDER BY envi_point DESC, coins DESC
+		LIMIT 5';
+		$data3 = XMI::getAll($sql3);
+		$array3 = array();
+		$header3 = array(
+			array(
+				'field' => 'username',
+				'alias' => 'Player'
+			),
+			array(
+				'field' => 'envi_point',
+				'alias' => 'EP'
+			)
+		);
+		//$array3['id'] = 3;
+		$array3['judul'] = 'Top Envi Point';
+		$array3['data'] = $data3;
+		$array3['header'] = $header3;
+		$result[] = $array3;
+		unset($data3);
+
+		$sql4 = 'SELECT player.username, eggcode.used_by_hatcher, eggcode.code 
+		FROM eggcode INNER JOIN player on player.id = eggcode.player_id 
+		WHERE tester="0" 
+		ORDER BY eggcode.used_by_hatcher DESC, coins DESC 
+		LIMIT 5';
+		$sql4 = "SELECT player.username, eggcode.used_by_hatcher, eggcode.code 
+		FROM eggcode INNER JOIN player on player.id = eggcode.player_id 
+		WHERE player.tester='0' AND eggcode.dead_on > '$now' AND eggcode.is_still_alive = 1
+		ORDER BY eggcode.used_by_hatcher DESC, coins DESC 
+		LIMIT 5";
+		$data4 = XMI::getAll($sql4);
+		$array4 = array();
+		$header4 = array(
+			array(
+				'field' => 'username',
+				'alias' => 'Player'
+			),
+			array(
+				'field' => 'code',
+				'alias' => 'Eggcode'
+			),
+			array(
+				'field' => 'used_by_hatcher',
+				'alias' => 'HATCHED'
+			)
+		);
+		//--faking code
+		if (count($data4) > 0) {
+			foreach ($data4 as $key => $value) {
+				$data4[$key]['code'] = substr($value['code'], 0, 5) . '***';
+			}
+		}
+		$array4['judul'] = 'Top Eggcode';
+		$array4['data'] = $data4;
+		$array4['header'] = $header4;
+		$result[] = $array4;
+		unset($data4);
+
+		$sql5 = 'select DISTINCT player.id, player.username, 
+		(player.coins - (select sum(eggcode.total_coin) 
+			from eggcode where player.id=eggcode.player_id)) as coin_farming 
+		from eggcode join player on player.id=eggcode.player_id where tester="0" 
+		order by coin_farming desc limit 5';
+
+		$sql5 = "SELECT username, c_f
+		FROM player
+		WHERE tester = '0'
+		ORDER BY c_f DESC, coins DESC
+		LIMIT 5";
+		$data5 = XMI::getAll($sql5);
+		$array5 = array();
+		$header5 = array(
+			array(
+				'field' => 'username',
+				'alias' => 'Player'
+			),
+			array(
+				'field' => 'c_f',
+				'alias' => 'Coin'
+			)
+		);
+		//$array5['id'] = 5;
+		$array5['judul'] = 'Top Coin Farming';
+		$array5['data'] = $data5;
+		$array5['header'] = $header5;
+		$result[] = $array5;
+		unset($data5);
+
+		//--
+
+		$data6 = array();
+		for ($i = 0; $i < 5; $i++) {
+			$data6[$i]['username'] = '-';
+			$data6[$i]['score'] = '-';
+		}
+		$array6 = array();
+		$header6 = array(
+			array(
+				'field' => 'username',
+				'alias' => 'Player'
+			),
+			array(
+				'field' => 'score',
+				'alias' => 'Time'
+			)
+		);
+		//$array5['id'] = 5;
+		$array6['judul'] = 'Best Time Score';
+		$array6['data'] = $data6;
+		$array6['header'] = $header6;
+		$result[] = $array6;
+		unset($data6);
+
+		XMI::close();
+		echo json_encode($result);
+	}
+
+}
+?>

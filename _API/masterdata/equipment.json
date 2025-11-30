@@ -1,0 +1,54 @@
+[
+    {
+        "id": 1,
+        "name": "Mystical Potion",
+        "imageUrl": ["asset/img/island/equipments/MysticalPotion.png"],
+        "description": "give extra 3 days of life to monster.",
+        "price": 20,
+        "currency": "diamond"
+    }, {
+        "id": 2,
+        "name": "Special Syringe",
+        "imageUrl": ["asset/img/island/equipments/SpecialSyringe.png"],
+        "description": "give extra 2 days of life to monster.",
+        "price": 15,
+        "currency": "diamond"
+    }, {
+        "id": 3,
+        "name": "Normal Pellet",
+        "imageUrl": ["asset/img/island/equipments/NormalPellet.png"],
+        "description": "give an extra day of life to monster.",
+        "price": 10,
+        "currency": "diamond"
+    }, {
+        "id": 4,
+        "name": "Vortex Portal",
+        "imageUrl": ["asset/img/island/equipments/VortexPortal.png"],
+        "description": "a portal that transports monsters from one region to the other",
+        "price": 5,
+        "currency": "diamond"
+    }, {
+        "id": 5,
+        "name": "Lucky Seed",
+        "imageUrl": ["asset/img/island/equipments/LuckySeed.png"],
+        "description": "will grow into tree. Period : 4 hours.",
+        "price": 8,
+        "currency": "diamond"
+    },
+    {
+        "id": 6,
+        "name": "Gold Radar",
+        "imageUrl": ["asset/img/island/equipments/GoldRadar.png"],
+        "description": "detect nearby gold material. Period : 4 hours.",
+        "price": 8,
+        "currency": "diamond"
+    },
+    {
+        "id": 7,
+        "name": "Stone Radar",
+        "imageUrl": ["asset/img/island/equipments/StoneRadar.png"],
+        "description": "detect nearby stone material. Period : 4 hours.",
+        "price": 8,
+        "currency": "diamond"
+    }
+]

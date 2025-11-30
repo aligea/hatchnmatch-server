@@ -1,0 +1,201 @@
+[{
+        "id": 1,
+        "name": "Krytonus",
+        "imageUrl": ["asset/img/island/decorations/Krytonus.png", "asset/img/island/decorations/environtments/Krytonus.png"],
+        "description": "Krytonus, the homeland of Krytenites is about 4 million light years from earth. It was a peaceful planet in Astrodominus galaxy before being destroyed by Pedrotonyxt, the space invader. Give extra 10% for all monster's damage",
+        "price": 30,
+        "currency": "diamond",
+        "area": "air",
+        "HP": "-",
+        "Lifespan": "7 Days"
+    }, {
+        "id": 2,
+        "name": "Solon Air Tower",
+        "imageUrl": ["asset/img/island/decorations/SolonAirTower.png", "asset/img/island/decorations/environtments/SolonAirTower.png"],
+        "description": "The Solon tribes were well known great artisan who affected many cultures in Kraps Ait. They were the first to craft an air tower to defend Kraps Ait from enemies' air attack. Give extra 10% for all monster's Hit Point",
+        "price": 50,
+        "currency": "diamond",
+        "area": "air",
+        "HP": "-",
+        "Lifespan": "7 Days"
+    }, {
+        "id": 3,
+        "name": "Hut of Solon",
+        "imageUrl": ["asset/img/island/decorations/HutofSolon.png", "asset/img/island/decorations/environtments/HutofSolon.png"],
+        "description": "Solon, a monster tribe from Iceland built this hut during autumn to warm and protect them from the cold weather.",
+        "currency": "diamond",
+        "area": "land",
+        "price": 30,
+        "HP": "122",
+        "Lifespan": "4 Days"
+    }, {
+        "id": 4,
+        "name": "Delusion Pond",
+        "imageUrl": ["asset/img/island/decorations/DelusionPond.png", "asset/img/island/decorations/environtments/DelusionPond.png"],
+        "description": "A magical pond that will grant your wish when you bring two monster souls.",
+        "price": 20,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "112",
+        "Lifespan": "3 Days"
+    }, {
+        "id": 5,
+        "name": "Monument of Nictis",
+        "imageUrl": ["asset/img/island/decorations/MonumentofNictis.png", "asset/img/island/decorations/environtments/MonumentofNictis.png"],
+        "description": "Built about 3000 years ago, this triumphant statue was built to celebrate the heroic legendary monster.",
+        "price": 30,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "136",
+        "Lifespan": "3 Days"
+    }, {
+        "id": 6,
+        "name": "The Dreaded Cave",
+        "imageUrl": ["asset/img/island/decorations/TheDreadedCave.png", "asset/img/island/decorations/environtments/TheDreadedCave.png"],
+        "description": "After the disastrous 3000 years ago, this mysterious cave appeared out of nowhere. Inside the cave, lives the most evil monster that was caged by Nictis.",
+        "price": 20,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "100",
+        "Lifespan": "5 Days"
+    }, {
+        "id": 7,
+        "name": "Divinity Torii",
+        "imageUrl": ["asset/img/island/decorations/DivinityTorii.png", "asset/img/island/decorations/environtments/DivinityTorii.png"],
+        "description": "A gate  in Atea that connects the heaven and monster world. ",
+        "price": 20,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "107",
+        "Lifespan": "4 Days"
+    }, {
+        "id": 8,
+        "name": "Sacrifice Temple",
+        "imageUrl": ["asset/img/island/decorations/SacrificeTemple.png", "asset/img/island/decorations/environtments/SacrificeTemple.png"],
+        "description": "A temple built at the centre of Routh for sacrificial purposes. The offerings are presented to the God of Sun in exchange for rainfall.",
+        "price": 50,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "176",
+        "Lifespan": "10 Days"
+    }, {
+        "id": 9,
+        "name": "PIllar of Zaceos",
+        "imageUrl": ["asset/img/island/decorations/PIllarofZaceos.png", "asset/img/island/decorations/environtments/PIllarofZaceos.png"],
+        "description": "Pillar of Zaceos stands strong at the gate of sacrificial temple. If Ah zaceos, god of sun accepts the offering, the statue will breathe fire.",
+        "price": 30,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "118",
+        "Lifespan": "5 Days"
+    }, {
+        "id": 10,
+        "name": "Enghild Hold",
+        "imageUrl": ["asset/img/island/decorations/EnghildHold.png", "asset/img/island/decorations/environtments/EnghildHold_2.png", "asset/img/island/decorations/environtments/EnghildHold.png"],
+        "description": "This abandoned fort lies near the volcano at Oidur. Legend said that a big black dragon is still asleeps at the darkest and deepest part of the fort, protecting the treasure from the intruders.",
+        "price": 40,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "165",
+        "Lifespan": "5 Days"
+    }, {
+        "id": 11,
+        "name": "Erith Inn",
+        "imageUrl": ["asset/img/island/decorations/ErithInn.png", "asset/img/island/decorations/environtments/ErithInn.png"],
+        "description": "This comfortable inn was built ages ago and is the legacy of Erith's ancestor, Kon-An Rith.",
+        "price": 30,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "116",
+        "Lifespan": "5 Days"
+    }, {
+        "id": 12,
+        "name": "Fountain of Life",
+        "imageUrl": ["asset/img/island/decorations/FountainofLife.png", "asset/img/island/decorations/environtments/FountainofLife.png"],
+        "description": "This fountain was carved by Solon and was believed to be built for Nictis. It's filled with the purest water from the spring in Kraps Ait that can heal any illness.",
+        "price": 30,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "118",
+        "Lifespan": "5 Days"
+    }, {
+        "id": 13,
+        "name": "Iglo of Solon",
+        "imageUrl": ["asset/img/island/decorations/IgloofSolon.png", "asset/img/island/decorations/environtments/IgloofSolon.png"],
+        "description": "Solon builds an iglo to keep them safely from winter storm. A bonfire inside is lit till the end of the cold season",
+        "price": 30,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "134",
+        "Lifespan": "3 Days"
+    }, {
+        "id": 14,
+        "name": "Moai",
+        "imageUrl": ["asset/img/island/decorations/Moai.png", "asset/img/island/decorations/environtments/Moai.png"],
+        "description": "Moai or mo'ai are monolithic human figures carved by the Rapa Nui tribe from a remote island in the Eastern polynesia. The Moai are the chief of the deified ancestors (Aringa Ora Ata Tepuna).",
+        "price": 40,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "154",
+        "Lifespan": "6 Days"
+    }, {
+        "id": 15,
+        "name": "WolnoscSnowman",
+        "imageUrl": ["asset/img/island/decorations/WolnoscSnowman.png", "asset/img/island/decorations/environtments/WolnoscSnowman.png"],
+        "description": "Wolnosc or freedom, is one of the most iconic mascot built every winter during Monomi-Oai, an event held every winter in remembrance of the moment Kraps Ait was freed from Drakkar",
+        "price": 30,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "122",
+        "Lifespan": "4 Days"
+    }, {
+        "id": 16,
+        "name": "Touth Seth Huis",
+        "imageUrl": ["asset/img/island/decorations/TouthSethHuis.png", "asset/img/island/decorations/environtments/TouthSethHuis.png"],
+        "description": "Touth seth huis is the original Routh house. The body was created from water and soil while the roof is crafted with the colorful leaf of Gelukkig tree",
+        "price": 40,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "144",
+        "Lifespan": "7 Days"
+    }, {
+        "id": 17,
+        "name": "Goud Fort",
+        "imageUrl": ["asset/img/island/decorations/GoudFort.png", "asset/img/island/decorations/environtments/GoudFort.png"],
+        "description": "Imbued with powerful magic from the greatest mage, it stands strong at every entrances to guard Routh from any attacks or ambushes",
+        "price": 30,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "118",
+        "Lifespan": "5 Days"
+    }, {
+        "id": 18,
+        "name": "Tomb of Neith Ta-Namun",
+        "imageUrl": ["asset/img/island/decorations/TombofNeithTa-Namun.png", "asset/img/island/decorations/environtments/TombofNeithTa-Namun.png"],
+        "description": "Neith Ta-Namun was the creator and greatest king of Routh. During his rule, all lands in Kraps Ait work together as one to create peace and unity.",
+        "price": 30,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "134",
+        "Lifespan": "3 Days"
+    }, {
+        "id": 19,
+        "name": "Pillar of Kadist",
+        "imageUrl": ["asset/img/island/decorations/PillarofKadist.png", "asset/img/island/decorations/environtments/PillarofKadist.png"],
+        "description": "It was built by the people of Routh to ask forgiveness from Nu-As Kadist. Long time ago, Routh was a prosperous land until their king's greed for gold ruin their home. As a punishment, Nu-As Kadist turned him into gold.",
+        "price": 30,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "116",
+        "Lifespan": "5 Days"
+    }, {
+        "id": 20,
+        "name": "Bab El-Tanum",
+        "imageUrl": ["asset/img/island/decorations/BabEl-Tanum.png", "asset/img/island/decorations/environtments/BabEl-Tanum.png"],
+        "description": "This tent was built in the dinasty of Neith Ta-Namun. In here Ta-Namun always met All Gods of Kraps Ait to ask guidance every time he needed to take hard decision.",
+        "price": 20,
+        "currency": "diamond",
+        "area": "land",
+        "HP": "112",
+        "Lifespan": "3 Days"
+    }]

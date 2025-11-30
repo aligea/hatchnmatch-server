@@ -1,0 +1,27 @@
+{
+    "header": {
+        "status": 1,
+        "enddate": "July 30, 2017 23:59:00"
+    },
+    "data": [
+        {
+            "name": "Banner Periode 17",
+            "img": "http://www.hatchmarket.id/banner/info/banner-periode-16.png",
+            "type": "",
+            "param": ""
+        },
+        {
+            "name": "Banner Plua",
+            "img": "http://www.hatchmarket.id/banner/info/banner-plua.png",
+            "type": "",
+            "param": ""
+        },
+        {
+            "name": "Swap",
+            "img": "http://www.hatchmarket.id/banner/info/swap.png",
+            "type": "",
+            "param": ""
+        }
+
+    ]
+}

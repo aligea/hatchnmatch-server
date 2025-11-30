@@ -1,0 +1,59 @@
+[
+    {
+        "id": 1,
+        "sku": "10_diamonds",
+        "name": "STARTER DIAMOND",
+        "price": 15000,
+        "value": 10
+    },
+    {
+        "id": 2,
+        "sku": "20_diamonds",
+        "name": "EXTRA DIAMOND",
+        "price": 29000,
+        "value": 20
+    },
+    {
+        "id": 3,
+        "sku": "40_diamonds",
+        "name": "PENGUIN CHEST PACK",
+        "price": 59000,
+        "value": 40
+    },
+    {
+        "id": 4,
+        "sku": "60_diamonds",
+        "name": "FINCH BUCKS PACK",
+        "price": 89000,
+        "value": 10,
+        "value": 60
+    },
+    {
+        "id": 5,
+        "sku": "85_diamonds",
+        "name": "DINO BANK PACK",
+        "price": 119000,
+        "value": 85
+    },
+	{
+        "id": 6,
+        "sku": "130_diamonds",
+        "name": "PIGEON VAULT PACK",
+        "price": 179000,
+        "value": 130
+    },
+	{
+        "id": 7,
+        "sku": "180_diamonds",
+        "name": "BLUE DRAGON PACK",
+        "price": 239000,
+        "value": 180
+    },
+	{
+        "id": 8,
+        "sku": "370_diamonds",
+        "name": "RARE DRAGON PACK",
+        "price": 479000,
+        "value": 370
+    }
+]

@@ -1,0 +1,29 @@
+[{
+        "id": 1,
+        "totalEnergy": 5,
+        "serverTime": 1482995441,
+        "startCountdown": "December 29, 2016 14:10:41",
+        "isAvailable": 0,
+        "lastUsed": "December 29, 2016 14:10:41"
+    }, {
+        "id": 2,
+        "totalEnergy": 5,
+        "serverTime": 1482995441,
+        "startCountdown": "December 29, 2016 14:10:41",
+        "isAvailable": 0,
+        "lastUsed": "December 29, 2016 14:10:41"
+    }, {
+        "id": 3,
+        "totalEnergy": 5,
+        "serverTime": 1482995441,
+        "startCountdown": "December 29, 2016 14:10:41",
+        "isAvailable": 0,
+        "lastUsed": "December 29, 2016 14:10:41"
+    }, {
+        "id": 4,
+        "totalEnergy": 5,
+        "serverTime": 1482995441,
+        "startCountdown": "December 29, 2016 14:10:41",
+        "isAvailable": 0,
+        "lastUsed": "December 29, 2016 14:10:41"
+    }]

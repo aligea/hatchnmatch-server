@@ -1,0 +1,34 @@
+[
+	{
+		"id": 1,
+		"name": "Atea",
+		"targetCategory": [
+			{
+				"wood": {
+					"farmingStatus": "none",
+					"isWorking": 0,
+					"startWorkingOn": 0,
+					"finishWorkingOn": 0,
+					"isFinishWithDiamond": 0,
+					"workingPlayerCharId": 0
+				},
+				"stone": {
+					"farmingStatus": "none",
+					"isWorking": 0,
+					"startWorkingOn": 0,
+					"finishWorkingOn": 0,
+					"isFinishWithDiamond": 0,
+					"workingPlayerCharId": 0
+				},
+				"gold": {
+					"farmingStatus": "none",
+					"isWorking": 0,
+					"startWorkingOn": 0,
+					"finishWorkingOn": 0,
+					"isFinishWithDiamond": 0,
+					"workingPlayerCharId": 0
+				}
+			}
+		]
+	}
+]

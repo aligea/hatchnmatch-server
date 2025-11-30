@@ -1,0 +1,23 @@
+[
+	{
+		"id": 1,
+		"status": "none",
+		"description": "You must have char to doing exploring"
+	}, {
+		"id": 2,
+		"status": "exploring",
+		"description": "Char is doing exploring job"
+	}, {
+		"id": 3,
+		"status": "finishExploring",
+		"description": "Exploring is done, waiting for destroying char "
+	}, {
+		"id": 4,
+		"status": "destroying",
+		"description": "Char is doing destroying"
+	}, {
+		"id": 5,
+		"status": "finishDestroying",
+		"description": "Destroying is done, waiting player to collect the reward"
+	}
+]

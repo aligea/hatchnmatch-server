@@ -1,0 +1,16 @@
+[
+    {
+        "wood": {
+            "explorer": "Planting",
+            "destroyer": "Logging"
+        },
+        "stone": {
+            "explorer": "Exploring",
+            "destroyer": "Mining"
+        },
+        "gold": {
+            "explorer": "Exploring",
+            "destroyer": "Mining"
+        }
+    }
+]

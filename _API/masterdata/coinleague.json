@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "name": "Liga bawah",
+        "min_req": 0,
+        "max_req": 30
+    },
+    {
+        "id": 2,
+        "name": "Newbie",
+        "min_req": 31,
+        "max_req": 200
+    },
+    {
+        "id": 3,
+        "name": "Medium",
+        "min_req": 201,
+        "max_req": 500
+    },
+    {
+        "id": 4,
+        "name": "Pro",
+        "min_req": 500,
+        "max_req": 1000
+    },
+    {
+        "id": 5,
+        "name": "Ultimate",
+        "min_req": 1001,
+        "max_req": 1000000
+    }
+]
